@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070917" />
+    <title>SILAT KERIS: HANDCAST VFX</title>
+    <meta
+      name="description"
+      content="Cast six elemental spells in a moonlit Nusantara courtyard. A live 3D hand gesture sandbox with mouse, touch, and camera controls."
+    />
+    <link rel="icon" type="image/svg+xml" href="./crest.svg" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/mountains.webp" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/pendopo.webp" />
+    <link rel="preload" as="image" crossorigin="anonymous" href="./art/mist.webp" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Elemental casting courtyard"></canvas>
+    <canvas id="skeleton" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <header>
+      <div class="brand">
+        <img src="./crest.svg" alt="" />
+        <div>
+          <h1>Silat Keris</h1>
+          <div class="subtitle">Handcast VFX</div>
+        </div>
+      </div>
+      <nav aria-label="Sandbox controls">
+        <button id="webcam" title="Enable Webcam Hands" aria-label="Enable Webcam Hands" aria-pressed="false">
+          <i data-icon="camera"></i><span>Enable Webcam Hands</span>
+        </button>
+        <button class="circle" id="sound" aria-label="Mute sound" title="Mute sound" aria-pressed="true">
+          <i data-icon="sound"></i>
+        </button>
+        <button class="circle" id="expand" aria-label="Enter fullscreen" title="Enter fullscreen">
+          <i data-icon="expand"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div id="message" role="status" hidden></div>
+      <section aria-label="Spell selector">
+        <h2><span aria-live="polite" id="current">Api Taming Sari</span></h2>
+        <div id="abilities" role="group" aria-label="Abilities"></div>
+      </section>
+    </main>
+    <footer>
+      <div id="mode"><b></b><span>Mouse Mode</span></div>
+      <div id="instructions"></div>
+      <button id="guide" aria-label="Gesture Guide" title="Gesture Guide">
+        <i data-icon="book"></i> <span>Gesture Guide</span>
+      </button>
+    </footer>
+    <dialog aria-labelledby="guide-title">
+      <button class="circle" id="close" aria-label="Close guide"><i data-icon="close"></i></button>
+      <h3 id="guide-title">Gesture Guide</h3>
+      <h4>Mouse &amp; touch</h4>
+      <p>
+        Move or drag to aim. Click or tap to cast. Hold to charge a stronger spell, then release to burst.
+        Choose an ability from the spell bar or press <strong>1–6</strong> to cast it.
+      </p>
+      <h4>Webcam hands</h4>
+      <p>
+        Enable your webcam and hold your hand in view, palm facing the camera. Hand tracking runs in this
+        browser.
+      </p>
+      <dl>
+        <dt>Open palm</dt>
+        <dd>Aim &amp; charge</dd>
+        <dt>Fist</dt>
+        <dd>Cast burst</dd>
+        <dt>Pinch</dt>
+        <dd>Songket vortex</dd>
+        <dt>Two hands apart</dt>
+        <dd>Ledang portal</dd>
+        <dt>Peace sign</dt>
+        <dd>Nusantara eclipse</dd>
+      </dl>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
